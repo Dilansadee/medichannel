@@ -2,6 +2,11 @@ import Link from "next/link";
 import LogoutButton from "@/components/LogoutButton";
 import { getSessionUser } from "@/lib/backend";
 
+const HOME: Record<string, string> = {
+    CUSTOMER: "/patient",
+    DOCTOR: "/doctor",
+};
+
 export default async function Header() {
     const user = await getSessionUser();
 
@@ -19,7 +24,7 @@ export default async function Header() {
 
                     {user ? (
                         <>
-                            <Link href="/portal" className="hover:text-teal-700">
+                            <Link href={HOME[user.role] ?? "/portal"} className="hover:text-teal-700">
                                 {user.name}
                             </Link>
                             <LogoutButton />

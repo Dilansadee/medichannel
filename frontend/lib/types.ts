@@ -52,3 +52,39 @@ export type DoctorFeedback = {
     count: number;
     reviews: Review[];
 };
+export type Appointment = {
+    id: number;
+    bookingRef: string;
+    sessionId: number;
+    appointmentNumber: number;
+    sessionDate: string;
+    estimatedTime: string;
+    type: "PHYSICAL" | "ONLINE";
+    doctorName: string;
+    roomName: string | null;
+    status: string;
+    paymentStatus: string;
+    reason: string;
+    nowServing: number;
+};
+
+export type PatientSummary = {
+    upcoming: number;
+    completed: number;
+    cancelled: number;
+    unreadNotifications: number;
+};
+export type QueueItem = {
+    appointmentId: number;
+    appointmentNumber: number;
+    bookingRef: string;
+    status: string;
+    paymentStatus: string;
+    reason: string;
+};
+
+export type DoctorSummary = {
+    sessionsToday: number;
+    patientsServed: number;
+    averageRating: number;
+};
