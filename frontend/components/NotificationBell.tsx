@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { subscribeLive } from "@/lib/live";
 
 export default function NotificationBell() {
     const [count, setCount] = useState(0);
@@ -22,11 +23,14 @@ export default function NotificationBell() {
                 /* ignore */
             }
         }
-        load();
-        const timer = setInterval(load, 15000);
+        const first = setTimeout(() => void load(), 0);
+        const timer = setInterval(() => void load(), 60000);
+        const off = subscribeLive(["/user/queue/notifications"], () => void load());
         return () => {
             active = false;
+            clearTimeout(first);
             clearInterval(timer);
+            off();
         };
     }, []);
 
@@ -41,3 +45,5 @@ export default function NotificationBell() {
         </Link>
     );
 }
+
+// END OF FILE

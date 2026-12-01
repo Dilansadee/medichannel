@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SyntheticEvent } from "react";
+import { subscribeLive } from "@/lib/live";
 import type { ChatMessage } from "@/lib/types";
 
 export default function ChatBox({ consultationId, myRole }: { consultationId: number; myRole: string }) {
@@ -21,12 +22,14 @@ export default function ChatBox({ consultationId, myRole }: { consultationId: nu
 
     useEffect(() => {
         const first = setTimeout(() => void load(), 0);
-        const timer = setInterval(() => void load(), 3000);
+        const timer = setInterval(() => void load(), 10000);
         return () => {
             clearTimeout(first);
             clearInterval(timer);
         };
     }, [load]);
+
+    useEffect(() => subscribeLive(["/user/queue/chat"], () => void load()), [load]);
 
     useEffect(() => {
         bottom.current?.scrollIntoView({ behavior: "smooth" });

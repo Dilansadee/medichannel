@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import CancelButton from "@/components/CancelButton";
+import LiveRefresh from "@/components/LiveRefresh";
 import { authGet } from "@/lib/api";
 import { getSessionUser } from "@/lib/backend";
 import { formatDate } from "@/lib/format";
@@ -36,8 +38,17 @@ export default async function PatientPage() {
         { label: "Notifications", value: summary.unreadNotifications },
     ];
 
+    const topics = [
+        "/user/queue/notifications",
+        ...appointments
+            .map((a) => (a as unknown as { sessionId?: number }).sessionId)
+            .filter((id): id is number => typeof id === "number")
+            .map((id) => `/topic/sessions/${id}`),
+    ];
+
     return (
         <main className="mx-auto max-w-5xl px-4 py-10">
+            <LiveRefresh topics={topics} />
             <h1 className="text-2xl font-bold">Hello, {user.name}</h1>
 
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -56,6 +67,7 @@ export default async function PatientPage() {
                 <div className="mt-3 space-y-3">
                     {appointments.map((a) => {
                         const canCancel = a.status === "BOOKED" && a.paymentStatus === "PENDING";
+                        const hasDetails = a.status === "IN_CONSULTATION" || a.status === "COMPLETED";
                         return (
                             <div key={a.id} className="rounded-xl border border-slate-200 bg-white p-5">
                                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -86,7 +98,17 @@ export default async function PatientPage() {
                                             Ref {a.bookingRef} &middot; Payment {a.paymentStatus}
                                         </p>
                                     </div>
-                                    {canCancel && <CancelButton appointmentId={a.id} />}
+                                    <div className="flex items-center gap-3">
+                                        {hasDetails && (
+                                            <Link
+                                                href={`/patient/appointments/${a.id}`}
+                                                className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-teal-700"
+                                            >
+                                                {a.status === "IN_CONSULTATION" ? "Open consultation" : "View details"}
+                                            </Link>
+                                        )}
+                                        {canCancel && <CancelButton appointmentId={a.id} />}
+                                    </div>
                                 </div>
                             </div>
                         );
@@ -96,3 +118,5 @@ export default async function PatientPage() {
         </main>
     );
 }
+
+// END OF FILE
