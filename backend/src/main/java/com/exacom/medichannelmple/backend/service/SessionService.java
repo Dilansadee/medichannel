@@ -28,17 +28,23 @@ public class SessionService {
     private final DoctorRepository doctorRepository;
     private final RoomRepository roomRepository;
     private final SpecialisationRepository specialisationRepository;
+    private final NotificationService notifications;
+    private final LiveService live;
 
     public SessionService(SessionRepository sessionRepository,
                           AppointmentRepository appointmentRepository,
                           DoctorRepository doctorRepository,
                           RoomRepository roomRepository,
-                          SpecialisationRepository specialisationRepository) {
+                          SpecialisationRepository specialisationRepository,
+                          NotificationService notifications,
+                          LiveService live) {
         this.sessionRepository = sessionRepository;
         this.appointmentRepository = appointmentRepository;
         this.doctorRepository = doctorRepository;
         this.roomRepository = roomRepository;
         this.specialisationRepository = specialisationRepository;
+        this.notifications = notifications;
+        this.live = live;
     }
 
     /** Public doctor list (search by name or specialisation). */
@@ -106,6 +112,7 @@ public class SessionService {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "The doctor or the room already has a session at this time");
         }
+        live.sessionChanged(s);
         return toResponse(s);
     }
 
@@ -119,6 +126,15 @@ public class SessionService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This session can no longer be changed");
         }
         s.setDelayMinutes(minutes);
+
+        String doctor = doctorName(s);
+        for (Appointment a : appointmentRepository.findBySessionIdOrderByAppointmentNumber(id)) {
+            if (a.getStatus().equals("BOOKED") || a.getStatus().equals("ARRIVED")) {
+                notifications.notifyPatient(a.getPatientId(), "SESSION_DELAYED",
+                        "Your session with " + doctor + " is delayed by " + minutes + " minutes.");
+            }
+        }
+        live.sessionChanged(s);
     }
 
     /** Cancelling a session cancels every active appointment in it (records are kept, BR-11). */
@@ -130,20 +146,28 @@ public class SessionService {
         }
         s.setStatus("CANCELLED");
 
+        String doctor = doctorName(s);
         int count = 0;
         for (Appointment a : appointmentRepository.findBySessionIdOrderByAppointmentNumber(id)) {
             if (a.getStatus().equals("BOOKED") || a.getStatus().equals("ARRIVED")) {
                 a.setStatus("CANCELLED");
                 a.setCancelledAt(Instant.now());
+                notifications.notifyPatient(a.getPatientId(), "SESSION_CANCELLED",
+                        "Your session with " + doctor + " on " + s.getSessionDate() + " was cancelled.");
                 count++;
             }
         }
+        live.sessionChanged(s);
         return count;
     }
 
     private ClinicSession find(Long id) {
         return sessionRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Session not found"));
+    }
+
+    private String doctorName(ClinicSession s) {
+        return doctorRepository.findById(s.getDoctorId()).map(Doctor::getFullName).orElse("the doctor");
     }
 
     public SessionResponse toResponse(ClinicSession s) {

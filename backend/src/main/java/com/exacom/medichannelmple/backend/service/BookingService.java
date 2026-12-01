@@ -31,19 +31,25 @@ public class BookingService {
     private final DoctorRepository doctorRepository;
     private final RoomRepository roomRepository;
     private final CryptoService crypto;
+    private final NotificationService notifications;
+    private final LiveService live;
 
     public BookingService(SessionRepository sessionRepository,
                           AppointmentRepository appointmentRepository,
                           PatientRepository patientRepository,
                           DoctorRepository doctorRepository,
                           RoomRepository roomRepository,
-                          CryptoService crypto) {
+                          CryptoService crypto,
+                          NotificationService notifications,
+                          LiveService live) {
         this.sessionRepository = sessionRepository;
         this.appointmentRepository = appointmentRepository;
         this.patientRepository = patientRepository;
         this.doctorRepository = doctorRepository;
         this.roomRepository = roomRepository;
         this.crypto = crypto;
+        this.notifications = notifications;
+        this.live = live;
     }
 
     @Transactional
@@ -85,6 +91,11 @@ public class BookingService {
         a.setReasonEnc(crypto.encrypt(r.reason().trim()));
         a = appointmentRepository.save(a);
 
+        String doctor = doctorRepository.findById(s.getDoctorId()).map(Doctor::getFullName).orElse("the doctor");
+        notifications.notifyUser(userId, "BOOKING_CONFIRMED",
+                "Booking " + a.getBookingRef() + " confirmed with " + doctor + ". Your number is " + number + ".");
+        live.sessionChanged(s);
+
         return toResponse(a, s);
     }
 
@@ -118,6 +129,7 @@ public class BookingService {
 
         a.setStatus("CANCELLED");
         a.setCancelledAt(Instant.now());
+        live.sessionChanged(s);
     }
 
     private Patient patientOf(Long userId) {

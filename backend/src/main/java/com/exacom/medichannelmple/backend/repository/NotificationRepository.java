@@ -1,0 +1,18 @@
+package com.exacom.medichannelmple.backend.repository;
+
+import com.exacom.medichannelmple.backend.entity.Notification;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface NotificationRepository extends JpaRepository<Notification, Long> {
+
+    List<Notification> findTop50ByUserIdOrderByCreatedAtDesc(Long userId);
+
+    long countByUserIdAndReadFalse(Long userId);
+
+    List<Notification> findByUserIdAndReadFalse(Long userId);
+
+    Optional<Notification> findByIdAndUserId(Long id, Long userId);
+}
