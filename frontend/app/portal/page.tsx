@@ -2,9 +2,18 @@ import { redirect } from "next/navigation";
 import LogoutButton from "@/components/LogoutButton";
 import { getSessionUser } from "@/lib/backend";
 
+const HOME: Record<string, string> = {
+    CUSTOMER: "/patient",
+    DOCTOR: "/doctor",
+    MANAGER: "/manager",
+};
+
 export default async function PortalPage() {
     const user = await getSessionUser();
     if (!user) redirect("/login");
+
+    const target = HOME[user.role];
+    if (target) redirect(target);
 
     return (
         <main className="mx-auto max-w-3xl px-4 py-16">

@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/backend";
 const HOME: Record<string, string> = {
     CUSTOMER: "/patient",
     DOCTOR: "/doctor",
+    MANAGER: "/manager",
 };
 
 export default async function Header() {
