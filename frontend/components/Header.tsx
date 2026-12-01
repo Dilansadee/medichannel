@@ -1,11 +1,13 @@
 import Link from "next/link";
 import LogoutButton from "@/components/LogoutButton";
+import NotificationBell from "@/components/NotificationBell";
 import { getSessionUser } from "@/lib/backend";
 
 const HOME: Record<string, string> = {
     CUSTOMER: "/patient",
     DOCTOR: "/doctor",
     MANAGER: "/manager",
+    ADMIN: "/admin",
 };
 
 export default async function Header() {
@@ -18,13 +20,22 @@ export default async function Header() {
                     MediChannel
                 </Link>
 
-                <nav className="flex items-center gap-4 text-sm font-medium text-slate-700">
+                <nav className="flex items-center gap-5 text-sm font-medium text-slate-700">
                     <Link href="/doctors" className="hover:text-teal-700">
                         Doctors
                     </Link>
 
                     {user ? (
                         <>
+                            {user.mustChangePassword && (
+                                <Link
+                                    href="/change-password"
+                                    className="rounded-md bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800"
+                                >
+                                    Change your password
+                                </Link>
+                            )}
+                            <NotificationBell />
                             <Link href={HOME[user.role] ?? "/portal"} className="hover:text-teal-700">
                                 {user.name}
                             </Link>

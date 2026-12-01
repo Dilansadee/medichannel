@@ -11,6 +11,7 @@ const HOME: Record<string, string> = {
 export default async function PortalPage() {
     const user = await getSessionUser();
     if (!user) redirect("/login");
+    if (user.mustChangePassword) redirect("/change-password");
 
     const target = HOME[user.role];
     if (target) redirect(target);

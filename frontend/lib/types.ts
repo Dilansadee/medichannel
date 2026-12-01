@@ -88,3 +88,22 @@ export type DoctorSummary = {
     patientsServed: number;
     averageRating: number;
 };
+export type Consultation = {
+    id: number;
+    appointmentId: number;
+    status: string;
+    diagnosis: string | null;
+    advice: string | null;
+    prescription: string | null;
+    startedAt: string | null;
+    endedAt: string | null;
+};
+
+export type ChatMessage = {
+    id: number;
+    consultationId: number;
+    senderId: number;
+    senderRole: string;
+    content: string;
+    sentAt: string;
+};

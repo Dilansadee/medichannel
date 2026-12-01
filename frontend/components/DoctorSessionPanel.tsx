@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { QueueItem } from "@/lib/types";
@@ -103,6 +104,14 @@ export default function DoctorSessionPanel({ sessionId, status, currentNumber, q
                                 <td className="px-4 py-2">{q.status.replace("_", " ")}</td>
                                 <td className="px-4 py-2">{q.paymentStatus}</td>
                                 <td className="px-4 py-2 text-right">
+                                    {(q.status === "IN_CONSULTATION" || q.status === "COMPLETED") && (
+                                        <Link
+                                            href={`/doctor/appointments/${q.appointmentId}`}
+                                            className="mr-3 text-xs font-medium text-teal-700 hover:underline"
+                                        >
+                                            Consultation
+                                        </Link>
+                                    )}
                                     {(q.status === "BOOKED" || q.status === "ARRIVED") && (
                                         <button
                                             disabled={busy}
@@ -122,3 +131,5 @@ export default function DoctorSessionPanel({ sessionId, status, currentNumber, q
         </div>
     );
 }
+
+// END OF FILE
