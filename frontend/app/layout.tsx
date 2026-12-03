@@ -12,7 +12,7 @@ export default function RootLayout({
                                    }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en">
-        <body className="min-h-screen antialiased" suppressHydrationWarning>ෂ්
+        <body className="min-h-screen antialiased" suppressHydrationWarning>
         <Header />
         {children}
         </body>
