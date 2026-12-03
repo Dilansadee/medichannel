@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SessionCard from "@/components/SessionCard";
+import LiveRefresh from "@/components/LiveRefresh";
 import { publicGet } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
 import type { ClinicSession, Doctor, DoctorFeedback } from "@/lib/types";
@@ -32,6 +33,8 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
 
     return (
         <main className="mx-auto max-w-5xl px-4 py-10">
+            <LiveRefresh topics={["/topic/availability"]} />
+
             <Link href="/doctors" className="text-sm text-teal-700 hover:underline">
                 &larr; All doctors
             </Link>
