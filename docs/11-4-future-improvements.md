@@ -1,0 +1,1 @@
+## 11.4 Future improvements. Replace the token endpoint with a short-lived one-time WebSocket ticket. Use an external message broker. Add the reports and moderation screens and walk-in booking. Add automated tests in the build pipeline and rate limiting on the login endpoint.
