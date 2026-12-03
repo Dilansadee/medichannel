@@ -1,0 +1,1 @@
+## 11.2 What was hard. Deployment took longer than expected. The Dockerfile location, the Railway Root Directory and two separate CORS properties each cost time. Working alone meant that frontend, backend, database, documents and testing all fell on one person in a short period.
