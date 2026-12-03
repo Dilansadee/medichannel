@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import DoctorSessionPanel from "@/components/DoctorSessionPanel";
+import LiveRefresh from "@/components/LiveRefresh";
 import { authGet } from "@/lib/api";
 import { getSessionUser } from "@/lib/backend";
 import { formatDate, formatTime } from "@/lib/format";
@@ -21,6 +22,8 @@ export default async function DoctorSessionPage({ params }: { params: Promise<{ 
 
     return (
         <main className="mx-auto max-w-5xl px-4 py-10">
+            <LiveRefresh topics={[`/topic/sessions/${id}`]} />
+
             <Link href="/doctor" className="text-sm text-teal-700 hover:underline">
                 &larr; My sessions
             </Link>
