@@ -4,6 +4,7 @@ import com.exacom.medichannelmple.backend.dto.DoctorRequest;
 import com.exacom.medichannelmple.backend.dto.ManagerRequest;
 import com.exacom.medichannelmple.backend.service.AdminService;
 import jakarta.validation.Valid;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,6 +22,7 @@ public class AdminController {
 
     @PostMapping("/doctors")
     @ResponseStatus(HttpStatus.CREATED)
+    @CacheEvict(value = "doctors", allEntries = true)
     public Map<String, Object> createDoctor(@Valid @RequestBody DoctorRequest request) {
         return Map.of("message", "Doctor account created", "doctorId", adminService.createDoctor(request));
     }

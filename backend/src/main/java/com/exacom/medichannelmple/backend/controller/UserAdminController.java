@@ -3,6 +3,7 @@ package com.exacom.medichannelmple.backend.controller;
 import com.exacom.medichannelmple.backend.dto.MoreDtos.PasswordResetRequest;
 import com.exacom.medichannelmple.backend.service.UserAdminService;
 import jakarta.validation.Valid;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -26,6 +27,7 @@ public class UserAdminController {
     }
 
     @PatchMapping("/{id}/active")
+    @CacheEvict(value = "doctors", allEntries = true)
     public Map<String, String> setActive(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
                                          @RequestParam boolean value) {
         service.setActive(Long.valueOf(jwt.getSubject()), id, value);
