@@ -5,6 +5,7 @@ import com.exacom.medichannelmple.backend.dto.Dtos.SessionRequest;
 import com.exacom.medichannelmple.backend.dto.Dtos.SessionResponse;
 import com.exacom.medichannelmple.backend.service.SessionService;
 import jakarta.validation.Valid;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -24,12 +25,15 @@ public class SessionController {
 
     // ---------- public ----------
 
+    /** Cached for 60 seconds. The key is the pair (specialisationId, name). Evicted when doctors change. */
     @GetMapping("/api/public/doctors")
+    @Cacheable(value = "doctors", key = "T(java.util.Arrays).asList(#root.args)")
     public List<DoctorResponse> doctors(@RequestParam(required = false) Long specialisationId,
                                         @RequestParam(required = false) String name) {
         return sessionService.doctors(specialisationId, name);
     }
 
+    /** Not cached: seats left must always be correct. */
     @GetMapping("/api/public/sessions")
     public List<SessionResponse> sessions(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,

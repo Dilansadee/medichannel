@@ -6,6 +6,8 @@ import com.exacom.medichannelmple.backend.entity.Room;
 import com.exacom.medichannelmple.backend.entity.Specialisation;
 import com.exacom.medichannelmple.backend.service.CatalogService;
 import jakarta.validation.Valid;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,14 +22,17 @@ public class CatalogController {
         this.catalogService = catalogService;
     }
 
-    /** Public: anyone can see the specialisations. */
+    /** Public: anyone can see the specialisations. Cached for 60 seconds. */
     @GetMapping("/api/public/specialisations")
+    @Cacheable("specialisations")
     public List<Specialisation> publicSpecialisations() {
         return catalogService.activeSpecialisations();
     }
 
+    /** A new specialisation clears the cached list so it shows at once. */
     @PostMapping("/api/manager/specialisations")
     @ResponseStatus(HttpStatus.CREATED)
+    @CacheEvict(value = "specialisations", allEntries = true)
     public Specialisation createSpecialisation(@Valid @RequestBody SpecialisationRequest request) {
         return catalogService.createSpecialisation(request);
     }
