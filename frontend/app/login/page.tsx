@@ -38,7 +38,7 @@ export default function LoginPage() {
     return (
         <main className="flex items-center justify-center px-4 py-16">
             <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-lg">
-                <h1 className="text-2xl font-bold text-teal-700">MediChannel</h1>
+                <h1 className="text-2xl font-bold text-brand-700">MediChannel</h1>
                 <p className="mt-1 text-sm text-slate-500">Sign in to your account</p>
 
                 {error && (
@@ -52,7 +52,7 @@ export default function LoginPage() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-teal-600"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-brand-600"
                     />
                 </label>
 
@@ -63,21 +63,21 @@ export default function LoginPage() {
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-teal-600"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-brand-600"
                     />
                 </label>
 
                 <button
                     type="submit"
                     disabled={loading}
-                    className="mt-6 w-full rounded-lg bg-teal-600 px-4 py-2 font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+                    className="mt-6 w-full rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
                 >
                     {loading ? "Signing in..." : "Sign in"}
                 </button>
 
                 <p className="mt-4 text-center text-sm text-slate-500">
                     New patient?{" "}
-                    <Link href="/register" className="font-medium text-teal-700 hover:underline">
+                    <Link href="/register" className="font-medium text-brand-700 hover:underline">
                         Create an account
                     </Link>
                 </p>

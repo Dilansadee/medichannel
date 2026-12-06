@@ -20,7 +20,7 @@ export default async function DoctorConsultationPage({ params }: { params: Promi
 
     return (
         <main className="mx-auto max-w-3xl px-4 py-10">
-            <Link href="/doctor" className="text-sm text-teal-700 hover:underline">
+            <Link href="/doctor" className="text-sm text-brand-700 hover:underline">
                 &larr; My sessions
             </Link>
             <h1 className="mb-5 mt-3 text-2xl font-bold">Consultation</h1>

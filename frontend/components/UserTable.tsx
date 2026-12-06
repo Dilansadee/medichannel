@@ -95,7 +95,7 @@ export default function UserTable({ users }: { users: UserRow[] }) {
                                 <div className="flex justify-end gap-3">
                                     <button
                                         onClick={() => call(`/api/admin/users/${u.id}/active?value=${!u.active}`, "PATCH")}
-                                        className="text-xs font-medium text-teal-700 hover:underline"
+                                        className="text-xs font-medium text-brand-700 hover:underline"
                                     >
                                         {u.active ? "Disable" : "Enable"}
                                     </button>
@@ -152,7 +152,7 @@ export default function UserTable({ users }: { users: UserRow[] }) {
                             </button>
                             <button
                                 type="submit"
-                                className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+                                className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
                             >
                                 Reset password
                             </button>
@@ -164,4 +164,4 @@ export default function UserTable({ users }: { users: UserRow[] }) {
     );
 }
 
-const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
+const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none";

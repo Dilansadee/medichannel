@@ -60,7 +60,7 @@ export default function FeedbackModeration({ feedback }: { feedback: FeedbackRow
                                     <button
                                         onClick={() => setStatus(f, "APPROVED")}
                                         disabled={busyId === f.id}
-                                        className="rounded-lg bg-teal-600 px-3 py-1 text-xs font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                                        className="rounded-lg bg-brand-600 px-3 py-1 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                                     >
                                         Approve
                                     </button>

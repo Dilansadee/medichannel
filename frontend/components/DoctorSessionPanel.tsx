@@ -53,11 +53,11 @@ export default function DoctorSessionPanel({ sessionId, status, currentNumber, q
         <div>
             <div className="rounded-xl border border-slate-200 bg-white p-5">
                 <p className="text-sm text-slate-500">Now serving</p>
-                <p className="text-4xl font-bold text-teal-700">{currentNumber || "-"}</p>
+                <p className="text-4xl font-bold text-brand-700">{currentNumber || "-"}</p>
 
                 <div className="mt-4 flex flex-wrap gap-3">
                     {canStart && (
-                        <button disabled={busy} onClick={() => call(`${base}/start`)} className={`${button} bg-teal-600 hover:bg-teal-700`}>
+                        <button disabled={busy} onClick={() => call(`${base}/start`)} className={`${button} bg-brand-600 hover:bg-brand-700`}>
                             Start session
                         </button>
                     )}
@@ -99,7 +99,7 @@ export default function DoctorSessionPanel({ sessionId, status, currentNumber, q
                         <tbody>
                         {queue.map((q) => (
                             <tr key={q.appointmentId} className="border-t border-slate-100">
-                                <td className="px-4 py-2 font-bold text-teal-700">{q.appointmentNumber}</td>
+                                <td className="px-4 py-2 font-bold text-brand-700">{q.appointmentNumber}</td>
                                 <td className="px-4 py-2 text-slate-700">{q.reason}</td>
                                 <td className="px-4 py-2">{q.status.replace("_", " ")}</td>
                                 <td className="px-4 py-2">{q.paymentStatus}</td>
@@ -107,7 +107,7 @@ export default function DoctorSessionPanel({ sessionId, status, currentNumber, q
                                     {(q.status === "IN_CONSULTATION" || q.status === "COMPLETED") && (
                                         <Link
                                             href={`/doctor/appointments/${q.appointmentId}`}
-                                            className="mr-3 text-xs font-medium text-teal-700 hover:underline"
+                                            className="mr-3 text-xs font-medium text-brand-700 hover:underline"
                                         >
                                             Consultation
                                         </Link>

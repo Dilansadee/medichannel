@@ -54,7 +54,7 @@ export default async function PatientPage() {
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {cards.map((c) => (
                     <div key={c.label} className="rounded-xl border border-slate-200 bg-white p-4">
-                        <p className="text-2xl font-bold text-teal-700">{c.value}</p>
+                        <p className="text-2xl font-bold text-brand-700">{c.value}</p>
                         <p className="text-sm text-slate-500">{c.label}</p>
                     </div>
                 ))}
@@ -91,7 +91,7 @@ export default async function PatientPage() {
                                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                                     <div className="text-sm text-slate-700">
                                         <p>
-                                            Your number: <span className="text-lg font-bold text-teal-700">{a.appointmentNumber}</span>
+                                            Your number: <span className="text-lg font-bold text-brand-700">{a.appointmentNumber}</span>
                                             {" · "}Now serving: <span className="font-semibold">{a.nowServing || "-"}</span>
                                         </p>
                                         <p className="text-xs text-slate-500">
@@ -102,7 +102,7 @@ export default async function PatientPage() {
                                         {hasDetails && (
                                             <Link
                                                 href={`/patient/appointments/${a.id}`}
-                                                className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-teal-700"
+                                                className="rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700"
                                             >
                                                 {a.status === "IN_CONSULTATION" ? "Open consultation" : "View details"}
                                             </Link>

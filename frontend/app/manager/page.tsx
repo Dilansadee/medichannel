@@ -33,25 +33,25 @@ export default async function ManagerPage() {
                 <div className="flex flex-wrap gap-2">
                     <Link
                         href="/manager/sessions/new"
-                        className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+                        className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
                     >
                         New session
                     </Link>
                     <Link
                         href="/manager/notices"
-                        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-500"
+                        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-brand-500"
                     >
                         Notices
                     </Link>
                     <Link
                         href="/manager/reports"
-                        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-500"
+                        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-brand-500"
                     >
                         Reports
                     </Link>
                     <Link
                         href="/manager/feedback"
-                        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-500"
+                        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-brand-500"
                     >
                         Feedback
                     </Link>
@@ -61,7 +61,7 @@ export default async function ManagerPage() {
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {cards.map(([key, value]) => (
                     <div key={key} className="rounded-xl border border-slate-200 bg-white p-4">
-                        <p className="text-2xl font-bold text-teal-700">
+                        <p className="text-2xl font-bold text-brand-700">
                             {key.toLowerCase().includes("revenue") ? formatMoney(Number(value)) : String(value)}
                         </p>
                         <p className="text-sm text-slate-500">{label(key)}</p>
@@ -91,7 +91,7 @@ export default async function ManagerPage() {
                         <Link
                             key={s.id}
                             href={`/manager/sessions/${s.id}`}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-4 hover:border-teal-500"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-500"
                         >
                             <div>
                                 <p className="font-semibold">

@@ -10,7 +10,7 @@ export default async function CreateStaffPage() {
 
     return (
         <main className="mx-auto max-w-xl px-4 py-10">
-            <Link href="/admin" className="text-sm text-teal-700 hover:underline">
+            <Link href="/admin" className="text-sm text-brand-700 hover:underline">
                 &larr; Users
             </Link>
             <h1 className="mb-6 mt-3 text-2xl font-bold">Create staff account</h1>

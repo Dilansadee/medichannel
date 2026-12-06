@@ -35,7 +35,7 @@ export default function NotificationBell() {
     }, []);
 
     return (
-        <Link href="/notifications" className="relative text-sm text-slate-700 hover:text-teal-700">
+        <Link href="/notifications" className="relative text-sm text-slate-700 hover:text-brand-700">
             Notifications
             {count > 0 && (
                 <span className="absolute -right-4 -top-2 rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white">

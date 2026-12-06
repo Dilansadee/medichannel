@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Consultation } from "@/lib/types";
 
-const area = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
+const area = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none";
 
 export default function ConsultationEditor({
                                                appointmentId,
@@ -46,7 +46,7 @@ export default function ConsultationEditor({
             <button
                 disabled={busy}
                 onClick={() => call(`/api/doctor/appointments/${appointmentId}/consultation`, "POST")}
-                className="rounded-lg bg-teal-600 px-5 py-2 font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                className="rounded-lg bg-brand-600 px-5 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
             >
                 Start consultation
             </button>
@@ -84,7 +84,7 @@ export default function ConsultationEditor({
                 <p className="text-sm text-slate-500">This consultation has ended.</p>
             ) : (
                 <div className="flex gap-3">
-                    <button disabled={busy} className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50">
+                    <button disabled={busy} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50">
                         Save notes
                     </button>
                     <button

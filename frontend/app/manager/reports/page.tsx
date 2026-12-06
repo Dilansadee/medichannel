@@ -40,11 +40,11 @@ export default async function ManagerReportsPage({
 
     const totalPayments = revenue.reduce((sum, r) => sum + Number(r.payments), 0);
     const totalRevenue = revenue.reduce((sum, r) => sum + Number(r.revenue), 0);
-    const input = "mt-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
+    const input = "mt-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none";
 
     return (
         <main className="mx-auto max-w-5xl px-4 py-10">
-            <Link href="/manager" className="text-sm text-teal-700 hover:underline">
+            <Link href="/manager" className="text-sm text-brand-700 hover:underline">
                 &larr; Manager dashboard
             </Link>
             <h1 className="mt-3 text-2xl font-bold">Reports</h1>
@@ -64,7 +64,7 @@ export default async function ManagerReportsPage({
                     </label>
                     <button
                         type="submit"
-                        className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+                        className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
                     >
                         Show
                     </button>
@@ -72,11 +72,11 @@ export default async function ManagerReportsPage({
 
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     <div className="rounded-xl border border-slate-200 bg-white p-4">
-                        <p className="text-2xl font-bold text-teal-700">{formatMoney(totalRevenue)}</p>
+                        <p className="text-2xl font-bold text-brand-700">{formatMoney(totalRevenue)}</p>
                         <p className="text-sm text-slate-500">Total revenue</p>
                     </div>
                     <div className="rounded-xl border border-slate-200 bg-white p-4">
-                        <p className="text-2xl font-bold text-teal-700">{totalPayments}</p>
+                        <p className="text-2xl font-bold text-brand-700">{totalPayments}</p>
                         <p className="text-sm text-slate-500">Payments</p>
                     </div>
                 </div>

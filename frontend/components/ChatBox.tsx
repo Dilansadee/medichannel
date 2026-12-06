@@ -64,11 +64,11 @@ export default function ChatBox({ consultationId, myRole }: { consultationId: nu
                         <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                             <div
                                 className={`max-w-[75%] rounded-xl px-3 py-2 text-sm ${
-                                    mine ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-800"
+                                    mine ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-800"
                                 }`}
                             >
                                 <p>{m.content}</p>
-                                <p className={`mt-1 text-[10px] ${mine ? "text-teal-100" : "text-slate-500"}`}>
+                                <p className={`mt-1 text-[10px] ${mine ? "text-brand-100" : "text-slate-500"}`}>
                                     {new Date(m.sentAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                                 </p>
                             </div>
@@ -83,9 +83,9 @@ export default function ChatBox({ consultationId, myRole }: { consultationId: nu
                     onChange={(e) => setText(e.target.value)}
                     maxLength={1000}
                     placeholder="Type a message"
-                    className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
+                    className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none"
                 />
-                <button className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">
+                <button className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
                     Send
                 </button>
             </form>

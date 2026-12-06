@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
+const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none";
 
 export default function RegisterPage() {
     const router = useRouter();
@@ -96,13 +96,13 @@ export default function RegisterPage() {
                 <button
                     type="submit"
                     disabled={busy}
-                    className="w-full rounded-lg bg-teal-600 py-2 font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                    className="w-full rounded-lg bg-brand-600 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                 >
                     {busy ? "Creating..." : "Register"}
                 </button>
                 <p className="text-center text-sm text-slate-500">
                     Already have an account?{" "}
-                    <Link href="/login" className="text-teal-700 hover:underline">
+                    <Link href="/login" className="text-brand-700 hover:underline">
                         Log in
                     </Link>
                 </p>

@@ -22,7 +22,7 @@ export default async function ManagerFeedbackPage({
 
     return (
         <main className="mx-auto max-w-3xl px-4 py-10">
-            <Link href="/manager" className="text-sm text-teal-700 hover:underline">
+            <Link href="/manager" className="text-sm text-brand-700 hover:underline">
                 &larr; Manager dashboard
             </Link>
             <h1 className="mt-3 text-2xl font-bold">Patient feedback</h1>
@@ -34,7 +34,7 @@ export default async function ManagerFeedbackPage({
                         key={s}
                         href={`/manager/feedback?status=${s}`}
                         className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                            s === status ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                            s === status ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                         }`}
                     >
                         {s.charAt(0) + s.slice(1).toLowerCase()}
