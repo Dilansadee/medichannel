@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { apiError } from "@/lib/errors";
 
 type Booked = {
     bookingRef: string;
@@ -31,8 +32,7 @@ export default function BookForm({ sessionId }: { sessionId: number }) {
             const data = await res.json().catch(() => ({}));
 
             if (!res.ok) {
-                const fields = data.errors ? Object.values(data.errors).join(", ") : "";
-                setError(fields || data.message || "Booking failed. Please try again.");
+                setError(apiError(data, "Booking failed. Please try again."));
                 return;
             }
             setBooked(data as Booked);
@@ -63,7 +63,7 @@ export default function BookForm({ sessionId }: { sessionId: number }) {
 
     return (
         <form onSubmit={submit} className="rounded-xl border border-slate-200 bg-white p-6">
-            {error && <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+            {error && <p className="mb-4 whitespace-pre-line rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
             <label className="block text-sm font-medium text-slate-700">
                 Reason for visit

@@ -36,7 +36,7 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+        <main className="flex items-center justify-center px-4 py-16">
             <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-lg">
                 <h1 className="text-2xl font-bold text-teal-700">MediChannel</h1>
                 <p className="mt-1 text-sm text-slate-500">Sign in to your account</p>

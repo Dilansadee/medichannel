@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { apiError } from "@/lib/errors";
 
 const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
 
@@ -31,8 +32,7 @@ export default function ChangePasswordPage() {
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
-                const extra = data.errors ? " " + JSON.stringify(data.errors) : "";
-                setError((data.message ?? "Could not change the password.") + extra);
+                setError(apiError(data, "Could not change the password."));
                 return;
             }
             router.push("/portal");
@@ -61,7 +61,7 @@ export default function ChangePasswordPage() {
                     <input name="confirm" type="password" required minLength={8} className={input} />
                 </label>
 
-                {error && <p className="text-sm text-red-700">{error}</p>}
+                {error && <p className="whitespace-pre-line text-sm text-red-700">{error}</p>}
 
                 <button
                     type="submit"

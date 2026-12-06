@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+const STRONG = /^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,64}$/;
+
 type UserRow = {
     id: number;
     email: string;
@@ -35,10 +37,30 @@ export default function UserTable({ users }: { users: UserRow[] }) {
         router.refresh();
     }
 
-    function reset(u: UserRow) {
-        const pw = window.prompt(`New temporary password for ${u.email} (min 8 characters, with a letter, a number and a symbol):`);
-        if (!pw) return;
-        call(`/api/admin/users/${u.id}/reset-password`, "POST", { newPassword: pw });
+    const [resetFor, setResetFor] = useState<UserRow | null>(null);
+    const [resetError, setResetError] = useState("");
+
+    async function submitReset(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        if (!resetFor) return;
+        const f = new FormData(e.currentTarget);
+        const pw = String(f.get("password") ?? "");
+        if (pw !== f.get("confirm")) {
+            setResetError("The passwords do not match.");
+            return;
+        }
+        if (!STRONG.test(pw)) {
+            setResetError("Use at least 8 characters with a letter, a number and a symbol.");
+            return;
+        }
+        const target = resetFor;
+        setResetFor(null);
+        await call(`/api/admin/users/${target.id}/reset-password`, "POST", { newPassword: pw });
+    }
+
+    function openReset(u: UserRow) {
+        setResetError("");
+        setResetFor(u);
     }
 
     return (
@@ -77,7 +99,7 @@ export default function UserTable({ users }: { users: UserRow[] }) {
                                     >
                                         {u.active ? "Disable" : "Enable"}
                                     </button>
-                                    <button onClick={() => reset(u)} className="text-xs font-medium text-amber-700 hover:underline">
+                                    <button onClick={() => openReset(u)} className="text-xs font-medium text-amber-700 hover:underline">
                                         Reset password
                                     </button>
                                 </div>
@@ -87,6 +109,59 @@ export default function UserTable({ users }: { users: UserRow[] }) {
                     </tbody>
                 </table>
             </div>
+
+            {resetFor && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4"
+                    onClick={() => setResetFor(null)}
+                >
+                    <form
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="reset-title"
+                        onSubmit={submitReset}
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.key === "Escape" && setResetFor(null)}
+                        className="w-full max-w-sm space-y-4 rounded-xl bg-white p-6 shadow-xl"
+                    >
+                        <div>
+                            <h2 id="reset-title" className="text-lg font-bold">Reset password</h2>
+                            <p className="mt-1 text-sm text-slate-500">
+                                {resetFor.email} must change this temporary password at the next sign-in.
+                            </p>
+                        </div>
+                        <label className="block text-sm font-medium">
+                            Temporary password
+                            <input name="password" type="password" required minLength={8} maxLength={64} autoFocus
+                                   autoComplete="new-password" className={input} />
+                        </label>
+                        <label className="block text-sm font-medium">
+                            Confirm password
+                            <input name="confirm" type="password" required minLength={8} maxLength={64}
+                                   autoComplete="new-password" className={input} />
+                        </label>
+                        <p className="text-xs text-slate-500">At least 8 characters with a letter, a number and a symbol.</p>
+                        {resetError && <p className="text-sm text-red-700">{resetError}</p>}
+                        <div className="flex justify-end gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setResetFor(null)}
+                                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-slate-400"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="submit"
+                                className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+                            >
+                                Reset password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            )}
         </div>
     );
 }
+
+const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
