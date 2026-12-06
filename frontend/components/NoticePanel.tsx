@@ -45,7 +45,7 @@ export default function NoticePanel({ notices }: { notices: NoticeRow[] }) {
         router.refresh();
     }
 
-    const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
+    const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none";
 
     return (
         <div>
@@ -61,7 +61,7 @@ export default function NoticePanel({ notices }: { notices: NoticeRow[] }) {
                 <button
                     type="submit"
                     disabled={busy}
-                    className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                    className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                 >
                     Add notice
                 </button>

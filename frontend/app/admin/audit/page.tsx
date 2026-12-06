@@ -21,7 +21,7 @@ export default async function AuditPage() {
 
     return (
         <main className="mx-auto max-w-6xl px-4 py-10">
-            <Link href="/admin" className="text-sm text-teal-700 hover:underline">
+            <Link href="/admin" className="text-sm text-brand-700 hover:underline">
                 &larr; Users
             </Link>
             <h1 className="mb-4 mt-3 text-2xl font-bold">Audit log</h1>

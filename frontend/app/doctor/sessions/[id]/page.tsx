@@ -24,7 +24,7 @@ export default async function DoctorSessionPage({ params }: { params: Promise<{ 
         <main className="mx-auto max-w-5xl px-4 py-10">
             <LiveRefresh topics={[`/topic/sessions/${id}`]} />
 
-            <Link href="/doctor" className="text-sm text-teal-700 hover:underline">
+            <Link href="/doctor" className="text-sm text-brand-700 hover:underline">
                 &larr; My sessions
             </Link>
 

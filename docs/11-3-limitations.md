@@ -1,9 +1,5 @@
 ## 11.3 Limitations.
 
-- The manager reports dashboard is not built. The reports can still be produced with SQL queries on the database.
-
-- Feedback moderation by the manager has no screen.
-
 - Walk-in (reception) booking is not available as a separate flow.
 
 - The STOMP broker is in memory, so it works on one server instance only. Scaling out would need an external broker.
