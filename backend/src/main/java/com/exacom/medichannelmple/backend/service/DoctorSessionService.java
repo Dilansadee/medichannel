@@ -120,12 +120,13 @@ public class DoctorSessionService {
     public void noShow(Long userId, Long appointmentId) {
         Appointment a = appointmentRepository.findById(appointmentId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Appointment not found"));
-        owned(userId, a.getSessionId(), false);
+        ClinicSession s = owned(userId, a.getSessionId(), false);
 
         if (!isActive(a)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This appointment cannot be marked as no-show");
         }
         a.setStatus("NO_SHOW");
+        live.sessionChanged(s);
     }
 
     @Transactional

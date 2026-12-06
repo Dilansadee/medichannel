@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { apiError } from "@/lib/errors";
 
 type Booked = {
     bookingRef: string;
@@ -31,8 +32,7 @@ export default function BookForm({ sessionId }: { sessionId: number }) {
             const data = await res.json().catch(() => ({}));
 
             if (!res.ok) {
-                const fields = data.errors ? Object.values(data.errors).join(", ") : "";
-                setError(fields || data.message || "Booking failed. Please try again.");
+                setError(apiError(data, "Booking failed. Please try again."));
                 return;
             }
             setBooked(data as Booked);
@@ -54,7 +54,7 @@ export default function BookForm({ sessionId }: { sessionId: number }) {
                 <p className="mt-1 text-sm text-slate-700">
                     Estimated time: {booked.estimatedTime.slice(0, 5)} on {booked.sessionDate}
                 </p>
-                <Link href="/portal" className="mt-4 inline-block text-sm font-medium text-teal-700 hover:underline">
+                <Link href="/portal" className="mt-4 inline-block text-sm font-medium text-brand-700 hover:underline">
                     Go to my account
                 </Link>
             </div>
@@ -63,7 +63,7 @@ export default function BookForm({ sessionId }: { sessionId: number }) {
 
     return (
         <form onSubmit={submit} className="rounded-xl border border-slate-200 bg-white p-6">
-            {error && <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+            {error && <p className="mb-4 whitespace-pre-line rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
             <label className="block text-sm font-medium text-slate-700">
                 Reason for visit
@@ -73,14 +73,14 @@ export default function BookForm({ sessionId }: { sessionId: number }) {
                     rows={4}
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-teal-600"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-brand-600"
                 />
             </label>
 
             <button
                 type="submit"
                 disabled={loading}
-                className="mt-4 w-full rounded-lg bg-teal-600 px-4 py-2 font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+                className="mt-4 w-full rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
             >
                 {loading ? "Booking..." : "Confirm booking"}
             </button>

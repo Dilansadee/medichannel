@@ -28,7 +28,7 @@ export default async function DoctorPage() {
             <div className="mt-4 grid grid-cols-3 gap-3">
                 {cards.map((c) => (
                     <div key={c.label} className="rounded-xl border border-slate-200 bg-white p-4">
-                        <p className="text-2xl font-bold text-teal-700">{c.value}</p>
+                        <p className="text-2xl font-bold text-brand-700">{c.value}</p>
                         <p className="text-sm text-slate-500">{c.label}</p>
                     </div>
                 ))}
@@ -43,7 +43,7 @@ export default async function DoctorPage() {
                         <Link
                             key={s.id}
                             href={`/doctor/sessions/${s.id}`}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-4 hover:border-teal-500"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-500"
                         >
                             <div>
                                 <p className="font-semibold">

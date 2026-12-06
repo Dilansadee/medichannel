@@ -22,7 +22,7 @@ export default async function BookPage({ params }: { params: Promise<{ sessionId
             {!session ? (
                 <p className="mt-4 text-slate-600">
                     This session was not found.{" "}
-                    <Link href="/doctors" className="text-teal-700 hover:underline">
+                    <Link href="/doctors" className="text-brand-700 hover:underline">
                         Back to doctors
                     </Link>
                 </p>
@@ -34,7 +34,7 @@ export default async function BookPage({ params }: { params: Promise<{ sessionId
                 <>
                     <div className="mt-4 rounded-xl border border-slate-200 bg-white p-5">
                         <p className="font-semibold">{session.doctorName}</p>
-                        <p className="text-sm text-teal-700">{session.specialisation}</p>
+                        <p className="text-sm text-brand-700">{session.specialisation}</p>
                         <p className="mt-2 text-sm text-slate-700">
                             {formatDate(session.sessionDate)} &middot; {formatTime(session.startTime)} -{" "}
                             {formatTime(session.endTime)} &middot; {session.type === "ONLINE" ? "Online" : "Physical"}

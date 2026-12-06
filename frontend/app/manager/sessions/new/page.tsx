@@ -15,7 +15,7 @@ export default async function NewSessionPage() {
 
     return (
         <main className="mx-auto max-w-2xl px-4 py-10">
-            <Link href="/manager" className="text-sm text-teal-700 hover:underline">
+            <Link href="/manager" className="text-sm text-brand-700 hover:underline">
                 &larr; Manager dashboard
             </Link>
             <h1 className="mb-6 mt-3 text-2xl font-bold">New session</h1>

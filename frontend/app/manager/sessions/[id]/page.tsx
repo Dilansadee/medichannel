@@ -22,7 +22,7 @@ export default async function ManagerSessionPage({ params }: { params: Promise<{
 
     return (
         <main className="mx-auto max-w-5xl px-4 py-10">
-            <Link href="/manager" className="text-sm text-teal-700 hover:underline">
+            <Link href="/manager" className="text-sm text-brand-700 hover:underline">
                 &larr; Manager dashboard
             </Link>
 

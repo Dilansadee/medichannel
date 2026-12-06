@@ -2,10 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { apiError } from "@/lib/errors";
 
 type DoctorOption = { id: number; fullName: string; specialisation?: string };
 
-const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
+const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none";
 
 export default function SessionForm({ doctors }: { doctors: DoctorOption[] }) {
     const router = useRouter();
@@ -40,8 +41,7 @@ export default function SessionForm({ doctors }: { doctors: DoctorOption[] }) {
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
-                const extra = data.errors ? " " + JSON.stringify(data.errors) : "";
-                setError((data.message ?? "Could not create the session.") + extra);
+                setError(apiError(data, "Could not create the session."));
                 return;
             }
             router.push("/manager");
@@ -109,12 +109,12 @@ export default function SessionForm({ doctors }: { doctors: DoctorOption[] }) {
                 </label>
             </div>
 
-            {error && <p className="text-sm text-red-700">{error}</p>}
+            {error && <p className="whitespace-pre-line text-sm text-red-700">{error}</p>}
 
             <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-lg bg-teal-600 py-2 font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                className="w-full rounded-lg bg-brand-600 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
             >
                 {busy ? "Creating..." : "Create session"}
             </button>

@@ -26,13 +26,13 @@ export default async function AdminPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <h1 className="text-2xl font-bold">Admin &middot; Users</h1>
                 <div className="flex gap-2">
-                    <Link href="/admin/create" className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">
+                    <Link href="/admin/create" className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
                         Create staff
                     </Link>
-                    <Link href="/admin/audit" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-500">
+                    <Link href="/admin/audit" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-brand-500">
                         Audit log
                     </Link>
-                    <Link href="/manager" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-500">
+                    <Link href="/manager" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-brand-500">
                         Manager view
                     </Link>
                 </div>
