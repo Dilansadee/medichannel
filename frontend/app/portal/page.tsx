@@ -6,6 +6,7 @@ const HOME: Record<string, string> = {
     CUSTOMER: "/patient",
     DOCTOR: "/doctor",
     MANAGER: "/manager",
+    ADMIN: "/admin",
 };
 
 export default async function PortalPage() {

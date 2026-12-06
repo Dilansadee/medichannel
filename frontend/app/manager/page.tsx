@@ -40,6 +40,18 @@ export default async function ManagerPage() {
                     >
                         Notices
                     </Link>
+                    <Link
+                        href="/manager/reports"
+                        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-500"
+                    >
+                        Reports
+                    </Link>
+                    <Link
+                        href="/manager/feedback"
+                        className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-500"
+                    >
+                        Feedback
+                    </Link>
                 </div>
             </div>
 

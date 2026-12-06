@@ -45,7 +45,7 @@ export default function ChangePasswordPage() {
     return (
         <main className="mx-auto max-w-md px-4 py-10">
             <h1 className="text-2xl font-bold">Change password</h1>
-            <p className="mt-1 text-sm text-slate-500">Use at least 8 characters.</p>
+            <p className="mt-1 text-sm text-slate-500">Use at least 8 characters with a letter, a number and a symbol.</p>
 
             <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6">
                 <label className="block text-sm font-medium">

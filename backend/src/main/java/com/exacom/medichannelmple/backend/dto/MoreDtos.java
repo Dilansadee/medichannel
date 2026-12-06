@@ -33,6 +33,9 @@ public final class MoreDtos {
     ) {}
 
     public record PasswordResetRequest(
-            @NotBlank @Size(min = 8, max = 64) String newPassword
+            @NotBlank @Size(min = 8, max = 64)
+            @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).+$",
+                    message = "Password needs a letter, a number and a symbol")
+            String newPassword
     ) {}
 }

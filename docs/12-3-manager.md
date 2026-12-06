@@ -9,3 +9,7 @@
 4.  Cancel a session if needed; booked patients are notified.
 
 5.  Publish notices for patients.
+
+6.  Open Reports to see revenue for a date range and a summary for each doctor.
+
+7.  Open Feedback to approve or hide patient reviews. Only approved reviews appear on the doctor page.

@@ -36,7 +36,7 @@ export default function UserTable({ users }: { users: UserRow[] }) {
     }
 
     function reset(u: UserRow) {
-        const pw = window.prompt(`New temporary password for ${u.email} (min 8 characters):`);
+        const pw = window.prompt(`New temporary password for ${u.email} (min 8 characters, with a letter, a number and a symbol):`);
         if (!pw) return;
         call(`/api/admin/users/${u.id}/reset-password`, "POST", { newPassword: pw });
     }
