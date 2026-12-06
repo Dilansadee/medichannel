@@ -33,7 +33,7 @@ export default function NotificationList({ items }: { items: Item[] }) {
             <div className="flex items-center justify-between">
                 <p className="text-sm text-slate-500">{unread} unread</p>
                 {unread > 0 && (
-                    <button onClick={() => mark("/api/notifications/read-all")} className="text-sm font-medium text-teal-700 hover:underline">
+                    <button onClick={() => mark("/api/notifications/read-all")} className="text-sm font-medium text-brand-700 hover:underline">
                         Mark all as read
                     </button>
                 )}
@@ -46,7 +46,7 @@ export default function NotificationList({ items }: { items: Item[] }) {
                     <div
                         key={n.id}
                         className={`flex items-start justify-between gap-4 rounded-xl border p-4 ${
-                            n.read ? "border-slate-200 bg-white" : "border-teal-300 bg-teal-50"
+                            n.read ? "border-slate-200 bg-white" : "border-brand-300 bg-brand-50"
                         }`}
                     >
                         <div>
@@ -56,7 +56,7 @@ export default function NotificationList({ items }: { items: Item[] }) {
                             </p>
                         </div>
                         {!n.read && (
-                            <button onClick={() => mark(`/api/notifications/${n.id}/read`)} className="shrink-0 text-xs font-medium text-teal-700 hover:underline">
+                            <button onClick={() => mark(`/api/notifications/${n.id}/read`)} className="shrink-0 text-xs font-medium text-brand-700 hover:underline">
                                 Mark read
                             </button>
                         )}

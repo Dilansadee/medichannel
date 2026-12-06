@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { apiError } from "@/lib/errors";
 
-const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none";
+const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none";
 
 export default function ChangePasswordPage() {
     const router = useRouter();
@@ -31,8 +32,7 @@ export default function ChangePasswordPage() {
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
-                const extra = data.errors ? " " + JSON.stringify(data.errors) : "";
-                setError((data.message ?? "Could not change the password.") + extra);
+                setError(apiError(data, "Could not change the password."));
                 return;
             }
             router.push("/portal");
@@ -45,7 +45,7 @@ export default function ChangePasswordPage() {
     return (
         <main className="mx-auto max-w-md px-4 py-10">
             <h1 className="text-2xl font-bold">Change password</h1>
-            <p className="mt-1 text-sm text-slate-500">Use at least 8 characters.</p>
+            <p className="mt-1 text-sm text-slate-500">Use at least 8 characters with a letter, a number and a symbol.</p>
 
             <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6">
                 <label className="block text-sm font-medium">
@@ -61,12 +61,12 @@ export default function ChangePasswordPage() {
                     <input name="confirm" type="password" required minLength={8} className={input} />
                 </label>
 
-                {error && <p className="text-sm text-red-700">{error}</p>}
+                {error && <p className="whitespace-pre-line text-sm text-red-700">{error}</p>}
 
                 <button
                     type="submit"
                     disabled={busy}
-                    className="w-full rounded-lg bg-teal-600 py-2 font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                    className="w-full rounded-lg bg-brand-600 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                 >
                     {busy ? "Saving..." : "Change password"}
                 </button>

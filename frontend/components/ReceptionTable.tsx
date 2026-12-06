@@ -65,7 +65,7 @@ export default function ReceptionTable({ rows }: { rows: ReceptionRow[] }) {
                         const active = r.status !== "CANCELLED" && r.status !== "NO_SHOW";
                         return (
                             <tr key={id} className="border-t border-slate-100">
-                                <td className="px-4 py-2 font-bold text-teal-700">{r.appointmentNumber}</td>
+                                <td className="px-4 py-2 font-bold text-brand-700">{r.appointmentNumber}</td>
                                 <td className="px-4 py-2 text-slate-600">{r.bookingRef ?? "-"}</td>
                                 <td className="px-4 py-2 text-slate-700">{r.reason ?? "-"}</td>
                                 <td className="px-4 py-2">{r.status.replace("_", " ")}</td>
@@ -86,7 +86,7 @@ export default function ReceptionTable({ rows }: { rows: ReceptionRow[] }) {
                                                 <button
                                                     disabled={busy}
                                                     onClick={() => run(`/api/manager/appointments/${id}/pay`, { method: "CASH" })}
-                                                    className={`${btn} bg-teal-600 hover:bg-teal-700`}
+                                                    className={`${btn} bg-brand-600 hover:bg-brand-700`}
                                                 >
                                                     Pay cash
                                                 </button>

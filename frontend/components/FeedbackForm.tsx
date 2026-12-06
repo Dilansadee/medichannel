@@ -46,7 +46,7 @@ export default function FeedbackForm({ appointmentId }: { appointmentId: number 
                 <textarea name="comment" rows={3} maxLength={500} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </label>
             {error && <p className="text-sm text-red-700">{error}</p>}
-            <button className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">Submit feedback</button>
+            <button className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Submit feedback</button>
         </form>
     );
 }
