@@ -27,4 +27,12 @@ The doctor opens the session from the doctor area and starts it. While it is in 
 - Every action needs a signed-in user with the right role.
 
 ## 6. Files I read
-<!-- Bawantha: open the backend folder, find the classes that handle booking, session, appointment and payment, and list the file names here. -->
+- service/BookingService
+- service/SessionService
+- service/ReceptionService
+- service/DoctorSessionService
+- service/ConsultationService
+- controller/SessionController
+- controller/ReceptionController
+- entity/Appointment, entity/ClinicSession, entity/Consultation
+- repository/AppointmentRepository, repository/SessionRepository, repository/ConsultationRepository
