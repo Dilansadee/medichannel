@@ -1,0 +1,15 @@
+# Test cases: Booking and Payment
+
+Tester: Bawantha
+Site: https://medichannel-navy.vercel.app (test accounts only, no data deleted)
+
+| # | Test | Steps | Expected result | Actual result | Pass / Fail |
+|---|------|-------|-----------------|---------------|-------------|
+| 1 | Book a session | Sign in as the test patient. Open Doctors, choose a doctor, choose an open session, press Book and confirm. | The appointment is created with a queue number and appears in the patient area. | | |
+| 2 | Fully booked session cannot be booked | Find a session with no numbers left (or fill one). Look at its card. | The card shows "Fully booked" and the Book button is replaced by "Unavailable". | | |
+| 3 | Cancel a booking | Open the appointment from test 1 in the patient area and cancel it. | The appointment shows as cancelled and the number is freed. | | |
+| 4 | Manager records a cash payment | Book as the patient, then sign in as the test manager, check the patient in and press "Pay cash". | The payment is recorded as cash for that appointment. | | |
+| 5 | Payment refused on a completed appointment | As the manager, try to record a payment for an appointment whose consultation is already completed. | The system refuses with "This appointment cannot be paid". | | |
+
+## Notes
+<!-- Bawantha: add anything that did not work as expected, or a test you could not run and why. -->
