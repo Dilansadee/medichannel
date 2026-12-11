@@ -1,6 +1,6 @@
 # Booking, Sessions, Check-in and Payment
 
-Author: Bawantha (branch `part-bawantha`)
+Author: Bawantha 
 
 ## 1. What this part does
 This part covers the main business flow of MediChannel: a patient finds a doctor session, books a numbered place, is checked in at reception, pays at reception, and is seen by the doctor. The backend keeps the state of every session and appointment and refuses actions that are not allowed at that stage.
