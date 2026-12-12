@@ -1,7 +1,6 @@
 # Database (PostgreSQL)
 
 Author: Gunarathna
-Draft prepared with assistance (see report section 13 for the tools used), reviewed by Gunarathna.
 
 ## 1. What this part does
 MediChannel stores its data in a PostgreSQL database hosted on Neon. The backend reads and writes it through entity classes and repositories. Sensitive personal data is stored encrypted, and the audit log can only be added to, never changed.
