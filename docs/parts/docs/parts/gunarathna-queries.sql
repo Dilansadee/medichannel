@@ -1,6 +1,5 @@
 -- Report queries for MediChannel (SELECT only, no UPDATE or DELETE).
 -- Author: Gunarathna
--- Draft prepared with assistance (see report section 13 for the tools used).
 -- Table and column names come from the entity classes. These queries have not
 -- been run against the live database. Personal data (names, NIC, phone, address)
 -- is stored encrypted, so none of these queries read it.
