@@ -145,7 +145,5 @@ The implementation was committed from one GitHub account, Dilansadee (the reposi
 | UI and styling | `part-madu` | #6 |
 | Security, caching, deployment | `part-dilan` | #7 |
 
-Claude (Anthropic) was used as a coding and writing assistant. See section 13 of the report.
-
 See `database/schema.sql` and `database/erd.png`. 13 tables: users, patients, specialisations, doctors, rooms, sessions, appointments, consultations, chat_messages, notifications, feedback, notices, audit_logs.
 Business rules are enforced in the database where possible (no overlapping sessions for a doctor or room, appointment numbers unique per session and never reused, one active appointment per patient per session).
