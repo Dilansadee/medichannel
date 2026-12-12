@@ -1,5 +1,7 @@
 # UI tests
 
+Draft prepared with assistance (see report section 13 for the tools used).
+
 Tests were run by hand on the live site on 12 Dec 2026: https://medichannel-navy.vercel.app
 
 | No | Test | Steps | Expected | Actual | Result |
