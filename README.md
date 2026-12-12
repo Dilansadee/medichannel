@@ -124,5 +124,28 @@ Browser <== STOMP WebSocket (/ws) ==> Spring Boot (live queue, availability, cha
 
 ## Database
 
+
+## Team and contributions
+
+| Student | Student ID | GitHub account | Part |
+|---|---|---|---|
+| P.A.G. Madhumali | WCM/24/B2/05 | maduarachchi | UI and styling |
+| R.M.B.M.B. Rathnayake | WCM/24/B2/08 | BawanthaRathnayake | Booking, sessions, check-in, payment |
+| U.G.D.P.S.D. Jayarathna | WCM/24/B2/10 | Dilansadee | Security, caching, deployment |
+| T.G.D. Gunarathna | WCM/24/B2/28 | Workaholic2001 | Database |
+| K.H.A.N. Rathnayake | WCM/24/B2/40 | akarshaonline-newz | Frontend logic |
+
+The implementation was committed from one GitHub account, Dilansadee (the repository owner). Each member's documentation and test cases for their own part are on a branch of their own, with an open pull request that is not merged, so the live system is not changed:
+
+| Part | Branch | Pull request |
+|---|---|---|
+| Booking, sessions, check-in, payment | `part-Bawantha` | #3 |
+| Database | `part-gunarathna` | #4 |
+| Frontend logic | `part-akarsha` | #5 |
+| UI and styling | `part-madu` | #6 |
+| Security, caching, deployment | `part-dilan` | #7 |
+
+Claude (Anthropic) was used as a coding and writing assistant. See section 13 of the report.
+
 See `database/schema.sql` and `database/erd.png`. 13 tables: users, patients, specialisations, doctors, rooms, sessions, appointments, consultations, chat_messages, notifications, feedback, notices, audit_logs.
 Business rules are enforced in the database where possible (no overlapping sessions for a doctor or room, appointment numbers unique per session and never reused, one active appointment per patient per session).
